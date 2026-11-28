@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro | Backoffice Ourdoor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand"> Ourdoor Backoffice</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="index.html">Login</a>
+      <a href="register.html" class="active">Registro</a>
+      <a href="home.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="card" aria-labelledby="register-title">
+      <div class="card-header">
+        <span class="badge">Alta de Guías</span>
+        <h1 id="register-title">Crear Cuenta</h1>
+        <p>Registra tus datos para dirigir rutas de montaña.</p>
+      </div>
+
+      <form action="index.html" method="get">
+        <div class="form-group">
+          <label for="fullname">Nombre completo</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Ej. Alfonso Domínguez" required>
+        </div>
+
+        <div class="form-group">
+          <label for="specialty">Especialidad de montaña</label>
+          <select id="specialty" name="specialty" required>
+            <option value="">Selecciona una especialidad</option>
+            <option value="alta-montana">Alta Montaña y Glaciar</option>
+            <option value="trekking">Senderismo y Trekking</option>
+            <option value="escalada">Escalada en Roca</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Correo electrónico</label>
+          <input type="email" id="reg-email" name="email" placeholder="guia@outdoor.mx" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+        </div>
+
+        <button type="submit" class="btn">Registrar Guía</button>
+      </form>
+
+      <footer class="card-footer">
+        <p>¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
