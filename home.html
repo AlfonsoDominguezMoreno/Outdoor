@@ -3,39 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=index.html">
-  <title>Redirigiendo... | Backoffice Ourdoor</title>
+  <title>Montañas y Rutas | Backoffice Outdoor</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/styles.css">
-  <script>
-    window.location.replace("index.html");
-  </script>
 </head>
 <body>
   <header class="navbar">
-    <a href="index.html" class="brand"> Ourdoor Backoffice</a>
+    <a href="home.html" class="brand">
+      <img src="assets/matterhorn1.jpg" alt="Matterhorn" class="brand-logo">
+      Outdoor Rutas
+    </a>
     <nav class="nav-links" aria-label="Navegación principal">
-      <a href="index.html">Volver al Login</a>
+      <span id="user-greeting" class="user-pill"></span>
+      <a href="#" id="btn-logout" class="logout-link">Cerrar Sesión</a>
     </nav>
   </header>
 
   <main class="dashboard">
-    <h1>Panel de Expediciones</h1>
-    <p>Acceso no autorizado. Redirigiendo a <a href="index.html">Iniciar Sesión</a>...</p>
-
-    <section class="grid-cards" aria-label="Resumen operativo">
-      <article class="stat-card">
-        <h3>Rutas Activas</h3>
-        <p>12 Expediciones</p>
-      </article>
-      <article class="stat-card">
-        <h3>Guías Certificados</h3>
-        <p>8 en Campo</p>
-      </article>
-      <article class="stat-card">
-        <h3>Próxima Salida</h3>
-        <p>Pico de Orizaba</p>
-      </article>
+    <section class="dashboard-header">
+      <div>
+        <span class="badge">Comunidad y Expediciones</span>
+        <h1>Montañas y Rutas</h1>
+        <p class="muted">Traza una ruta en el mapa marcando el Punto A y Punto B, o únete a una salida.</p>
+      </div>
+      <button type="button" id="btn-new-project" class="btn btn-inline">+ Crear Ruta en Mapa</button>
     </section>
+
+    <section class="stats-bar" aria-label="Estadísticas de rutas">
+      <div class="stat-pill">
+        <span class="stat-label">Montañas registradas</span>
+        <strong id="total-projects">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Total de inscritos</span>
+        <strong id="total-members">0 personas</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Rutas a las que te uniste</span>
+        <strong id="my-joined-count">0</strong>
+      </div>
+    </section>
+
+    <section id="projects-container" class="projects-grid" aria-label="Listado de montañas"></section>
   </main>
+
+  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="card modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Registrar Montaña</h2>
+        <button type="button" id="btn-close-modal" class="icon-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="project-form">
+        <input type="hidden" id="project-id">
+
+        <div class="form-group">
+          <label for="proj-mountain">Nombre de la montaña *</label>
+          <input type="text" id="proj-mountain" placeholder="Ej. Matterhorn / Cerro Tetakawi" required>
+        </div>
+
+        <div class="form-group">
+          <label>Selecciona Punto A (Inicio) y Punto B (Meta) en el mapa *</label>
+          <div class="map-toolbar">
+            <span id="map-status" class="muted">1. Haz clic en el mapa para fijar el <strong>Punto A (Inicio)</strong>.</span>
+            <button type="button" id="btn-clear-map" class="btn-mini">Limpiar puntos</button>
+          </div>
+          <div id="route-picker-map" class="picker-map"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="proj-difficulty">Nivel de dificultad *</label>
+          <select id="proj-difficulty" required>
+            <option value="Principiante">Principiante</option>
+            <option value="Intermedio" selected>Intermedio</option>
+            <option value="Alta Montaña">Alta Montaña</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="proj-description">Descripción, horario y punto de encuentro *</label>
+          <textarea id="proj-description" rows="3" placeholder="Ej. Salida 6:00 AM desde el estacionamiento base. Llevar 2L de agua." required></textarea>
+        </div>
+
+        <button type="submit" id="btn-submit-project" class="btn">Guardar Montaña</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

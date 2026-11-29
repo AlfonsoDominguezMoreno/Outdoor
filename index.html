@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | Backoffice Ourdoor</title>
+  <title>Login | Backoffice Outdoor</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="navbar">
-    <a href="index.html" class="brand"> Ourdoor Backoffice</a>
+    <a href="index.html" class="brand">
+      <img src="assets/matterhorn1.jpg" alt="matterhorn1" class="brand-logo">
+      Outdoor Backoffice
+    </a>
     <nav class="nav-links" aria-label="Navegación principal">
       <a href="index.html" class="active">Login</a>
       <a href="register.html">Registro</a>
@@ -21,20 +24,21 @@
       <div class="card-header">
         <span class="badge">Portal de Guías</span>
         <h1 id="login-title">Iniciar Sesión</h1>
-        <p>Accede para gestionar tus expediciones y cordadas.</p>
+        <p>Accede para gestionar tus montañas y rutas.</p>
       </div>
 
-      <form action="home.html" method="get">
+      <form id="login-form">
         <div class="form-group">
           <label for="email">Correo electrónico</label>
-          <input type="email" id="email" name="email" placeholder="guia@ourdoor.mx" required>
+          <input type="email" id="email" name="email" placeholder="guia@outdoor.mx" required>
         </div>
 
         <div class="form-group">
           <label for="password">Contraseña</label>
-          <input type="password" id="password" name="password" placeholder="••••••••" required>
+          <input type="password" id="password" name="password" placeholder="••••••••" minlength="6" required>
         </div>
 
+        <p id="login-feedback" class="feedback" role="status"></p>
         <button type="submit" class="btn">Ingresar al Panel</button>
       </form>
 
@@ -43,5 +47,8 @@
       </footer>
     </section>
   </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>
