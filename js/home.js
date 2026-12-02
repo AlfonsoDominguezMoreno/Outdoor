@@ -181,7 +181,6 @@ function parseRouteData(project) {
   });
 
   const mountainName = (project.title || "").split(" — ")[0];
-
   return { members, difficulty, mountainName, coords };
 }
 
@@ -301,8 +300,8 @@ function renderRoutes(list) {
         members.length === 1 ? "1 persona unida" : `${members.length} personas unidas`;
 
       const distanceBadge = coords
-      ? `<div class="tags-row"><span class="tag"><img src="assets/ubicacion.png" alt="Ubicación" class="tag-icon"> Distancia: ${calculateDistanceKm(coords.a, coords.b)} km</span></div>`
-    : "";
+        ? `<div class="tags-row"><span class="tag"><img src="assets/ubicacion.png" alt="Ubicación" class="tag-icon"> Distancia: ${calculateDistanceKm(coords.a, coords.b)} km</span></div>`
+        : "";
 
       const mapBoxHtml = coords
         ? `<div id="card-map-${project._id}" class="card-mini-map"></div>`
@@ -478,10 +477,18 @@ async function handleFormSubmit(e) {
   }
 }
 
-window.editRouteById = function (id) {
-  const target = routesList.find((r) => r._id === id);
-  if (target) {
+window.editRouteById = async function (id) {
+  try {
+    const data = await apiRequest(`/projects/${id}`);
+    const target = data.project || data;
     openFormModal(target);
+  } catch (err) {
+    const fallback = routesList.find((r) => r._id === id);
+    if (fallback) {
+      openFormModal(fallback);
+    } else {
+      alert(`No se pudo cargar la montaña: ${err.message}`);
+    }
   }
 };
 
